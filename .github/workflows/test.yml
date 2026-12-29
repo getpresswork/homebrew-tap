@@ -54,3 +54,9 @@ jobs:
             test -f "${HOME}/.local/share/applications/io.github.getpresswork.Presswork.desktop"
           fi
           brew uninstall --cask getpresswork/tap/presswork
+      - name: Install, test, and remove typst-pw
+        run: |
+          set -euo pipefail
+          brew install getpresswork/tap/typst-pw
+          brew test getpresswork/tap/typst-pw
+          brew uninstall getpresswork/tap/typst-pw

@@ -2,11 +2,11 @@ cask "presswork" do
   arch arm: "aarch64", intel: "x86_64"
   os macos: "apple-darwin.dmg", linux: "unknown-linux-gnu.AppImage"
 
-  version "1.0.0-alpha.1"
-  sha256 arm:          "760ce2807fd9d78092e4ac9dbe06e77362fb89b718883b64b3d6faf658fda0b5",
-         intel:        "edcb49fb6d961076b626a516d016f0cd399f85fd959fe4359c8f7e466b636b07",
-         arm64_linux:  "962303dde472fc31ea890194a37062660d3055ebc9c1ca11a8ed8bbc16a7d5c5",
-         x86_64_linux: "f397fa77ede26641de6bd9281be79fc4132ab710ced9fc479960fceba65364a6"
+  version "1.0.0-alpha.2"
+  sha256 arm:          "2ea5951ee284334cb80572147a64e1565f7b17585f601fb8fc83110306f9679a",
+         intel:        "53f4af4380e1db7be279aac1617228f97294d628d113957def373e1baae685ae",
+         arm64_linux:  "8482f51277dc7018859acd61b8e1fdb53776d3a682aff0693d3430481a74dd6d",
+         x86_64_linux: "01c945279281996655df5ec8c13bd1bb2581ad93bc5957d6bfea184e2d290431"
 
   on_macos do
     depends_on macos: :ventura

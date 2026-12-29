@@ -1,0 +1,44 @@
+name: Update
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag of the release. If it is empty, the workflow takes the newest release.
+        type: string
+        default: ""
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency: update
+
+jobs:
+  update:
+    name: Write the newest release
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # GitHub stops a schedule after 60 days without a commit. This starts the 60 days again.
+      - run: gh workflow enable update.yml
+      - run: bash update.sh ${TAG:+"${TAG}"}
+      - name: Commit the change and test it
+        run: |
+          set -euo pipefail
+          git add Casks Formula
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/presswork.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "Presswork ${version}"
+          git push
+          # A push from a workflow does not start other workflows.
+          gh workflow run test.yml
