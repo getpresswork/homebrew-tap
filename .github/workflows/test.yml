@@ -35,8 +35,12 @@ jobs:
           brew update
           brew tap getpresswork/tap "${GITHUB_WORKSPACE}"
           brew trust getpresswork/tap
-      - run: brew style getpresswork/tap
-      - run: brew audit --tap getpresswork/tap
+      - name: Check the style
+        if: matrix.os == 'ubuntu-latest'
+        run: brew style getpresswork/tap
+      - name: Examine the tap
+        if: matrix.os == 'ubuntu-latest'
+        run: brew audit --tap getpresswork/tap
       - name: Install and remove Presswork
         run: |
           set -euo pipefail
