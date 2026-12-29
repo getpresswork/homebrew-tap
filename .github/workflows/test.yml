@@ -43,6 +43,8 @@ jobs:
           brew install --cask getpresswork/tap/presswork
           if [[ "${RUNNER_OS}" == macOS ]]; then
             codesign --verify --strict /Applications/Presswork.app
+            icon="$(plutil -extract CFBundleIconFile raw /Applications/Presswork.app/Contents/Info.plist)"
+            test -s "/Applications/Presswork.app/Contents/Resources/${icon}.icns"
           else
             test -x "${HOME}/Applications/Presswork.AppImage"
             test -f "${HOME}/.local/share/applications/io.github.getpresswork.Presswork.desktop"
