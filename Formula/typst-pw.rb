@@ -5,22 +5,22 @@ class TypstPw < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/getpresswork/presswork/releases/download/v1.0.0-alpha.3/typst-pw-v1.0.0-alpha.3-aarch64-apple-darwin.tar.gz"
-      sha256 "4834fa49c8f4521079443d5f818e8089684c52b5536e1248484587c6a51b6509"
+      url "https://github.com/getpresswork/presswork/releases/download/v1.0.0-alpha.4/typst-pw-v1.0.0-alpha.4-aarch64-apple-darwin.tar.gz"
+      sha256 "619315dd2e9e82bf88d090e66181e564fd3250b2e0ed2172ba3cf5f926972d8a"
     end
     on_intel do
-      url "https://github.com/getpresswork/presswork/releases/download/v1.0.0-alpha.3/typst-pw-v1.0.0-alpha.3-x86_64-apple-darwin.tar.gz"
-      sha256 "18469cc958d2306c77b2a31889c54a4f306b058a83d72cc5a4502246ffaf5935"
+      url "https://github.com/getpresswork/presswork/releases/download/v1.0.0-alpha.4/typst-pw-v1.0.0-alpha.4-x86_64-apple-darwin.tar.gz"
+      sha256 "5e779aaad98287233a41a5fd2bc2e7b0cd43390bfff739e808fe3eeb17980b62"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/getpresswork/presswork/releases/download/v1.0.0-alpha.3/typst-pw-v1.0.0-alpha.3-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "d5e3349f2012d7691825d60c926411dfa1a1cc15dd9170d3c7b7fe5382742f47"
+      url "https://github.com/getpresswork/presswork/releases/download/v1.0.0-alpha.4/typst-pw-v1.0.0-alpha.4-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "c5c41777534a31a0fa23b36e26eb01fe2a7dc247e34193cd72d8963597cb59b1"
     end
     on_intel do
-      url "https://github.com/getpresswork/presswork/releases/download/v1.0.0-alpha.3/typst-pw-v1.0.0-alpha.3-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "5e3f909443bd48ddff95e29992059bc259f80d25ea619a357cd421c7731cc7ee"
+      url "https://github.com/getpresswork/presswork/releases/download/v1.0.0-alpha.4/typst-pw-v1.0.0-alpha.4-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "d9b298542c1b4474a510d47a55ad71d6dc8a03d4e5d1cde327dc6d9ab918928d"
     end
   end
 
