@@ -15,9 +15,11 @@ repository="getpresswork/presswork"
 tag="${1:-}"
 if [[ -z "${tag}" ]]
 then
-  # After 1.0, a prerelease no longer counts.
+  # After 1.0, a prerelease no longer counts. The packages for macOS come later than the others, so
+  # a release counts only when it has them.
   tag="$(gh api "repos/${repository}/releases?per_page=100" --jq '
-    [.[] | select((.draft | not) and (.tag_name | test("^v[0-9]")))]
+    [.[] | select((.draft | not) and (.tag_name | test("^v[0-9]"))
+      and ([.assets[].name | select(test("apple-darwin[.]dmg$"))] | length) == 2)]
     | (map(select(.prerelease | not)) + .)[0].tag_name // empty')"
 fi
 if [[ ! "${tag}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]]
