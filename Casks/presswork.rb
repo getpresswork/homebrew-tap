@@ -20,7 +20,8 @@ cask "presswork" do
 
     caveats <<~EOS
       Presswork has no Apple signature yet, so macOS stops its first start.
-      To start it, open System Settings > Privacy & Security, and select Open Anyway.
+      Select Done in the message, and not Move to Trash. Then open
+      System Settings > Privacy & Security, and select Open Anyway at the end of the page.
     EOS
   end
   on_linux do
